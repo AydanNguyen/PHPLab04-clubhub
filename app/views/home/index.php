@@ -1,15 +1,11 @@
 <section class="hero panel">
-  <div>
-    <h1>MiniShop — phiên bản MVC</h1>
-    <p class="muted">Cùng chức năng MiniShop của PHPLab03, nhưng mọi URL đi qua một front controller,
-      Router chọn Controller, Controller hỏi Model và giao dữ liệu cho View.</p>
-    <a class="btn" href="<?= e(url('/products')) ?>">Xem tất cả sản phẩm</a>
-  </div>
+  <h1>ClubHub — sự kiện của các CLB sinh viên</h1>
+  <p class="muted">Xem sự kiện sắp diễn ra, chọn loại vé và đăng ký chỉ với một cú bấm.</p>
+  <a class="btn" href="<?= e(url('/events')) ?>">Xem tất cả sự kiện</a>
 </section>
-
-<h2>Sản phẩm mới</h2>
+<h2>Sắp diễn ra</h2>
 <section class="grid">
-  <?php foreach ($latest as $p): ?>
-    <?php require BASE_PATH . '/app/views/products/_card.php'; ?>
+  <?php foreach ($upcoming as $ev): ?>
+    <?php require BASE_PATH . '/app/views/events/_card.php'; ?>
   <?php endforeach; ?>
 </section>

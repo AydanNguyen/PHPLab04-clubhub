@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Lớp cha của mọi controller. abstract: không new Controller() trực tiếp,
- * chỉ dùng qua lớp con (ProductController extends Controller ...).
+ * chỉ dùng qua lớp con (EventController extends Controller ...).
  */
 abstract class Controller
 {

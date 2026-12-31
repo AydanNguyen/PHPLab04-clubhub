@@ -14,7 +14,7 @@ final class View
         if (!is_file($__file)) {
             throw new RuntimeException("Không tìm thấy view: $__view");
         }
-        extract($__vars);                  // ['products' => [...]]  →  biến $products trong view
+        extract($__vars);                  // ['events' => [...]]  →  biến $events trong view
         ob_start();
         require $__file;
         $content = ob_get_clean();         // HTML riêng của trang

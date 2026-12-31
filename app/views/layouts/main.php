@@ -1,29 +1,20 @@
-<?php
-/** Layout chung. Biến có sẵn: $content (HTML của trang), $title. */
-$me = Auth::user();
-$cartCount = (new Cart())->count();
-?>
+<?php $me = Auth::user(); ?>
 <!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title ?? 'MiniShop') ?> · MiniShop</title>
+<title><?= e($title ?? 'ClubHub') ?> · ClubHub</title>
 <link rel="stylesheet" href="<?= e(asset('assets/style.css')) ?>">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="<?= e(url('/')) ?>">🛒 MiniShop <span class="tag">MVC</span></a>
+    <a class="brand" href="<?= e(url('/')) ?>">🎉 ClubHub</a>
     <nav class="nav">
-      <a href="<?= e(url('/products')) ?>">Sản phẩm</a>
-      <a href="<?= e(url('/cart')) ?>">Giỏ hàng<?= $cartCount ? ' (' . $cartCount . ')' : '' ?></a>
-      <?php if ($me): ?>
-        <a href="<?= e(url('/orders')) ?>"><?= $me->isAdmin() ? 'Đơn hàng' : 'Đơn của tôi' ?></a>
-      <?php endif; ?>
-      <?php if ($me?->isAdmin()): ?>
-        <a href="<?= e(url('/products/create')) ?>">+ Thêm sản phẩm</a>
-      <?php endif; ?>
+      <a href="<?= e(url('/events')) ?>">Sự kiện</a>
+      <?php if ($me): ?><a href="<?= e(url('/my-events')) ?>">Sự kiện của tôi</a><?php endif; ?>
+      <?php if ($me?->isAdmin()): ?><a href="<?= e(url('/events/create')) ?>">+ Tạo sự kiện</a><?php endif; ?>
     </nav>
     <div class="account">
       <?php if ($me): ?>
@@ -49,6 +40,6 @@ $cartCount = (new Cart())->count();
 <?php endforeach; ?>
 <?= $content ?>
 </main>
-<footer class="foot wrap">MiniShop MVC · PHPLab04 · OOP · MVC · Routing</footer>
+<footer class="foot wrap">ClubHub · PHPLab04 Requirement · OOP · MVC · Routing</footer>
 </body>
 </html>

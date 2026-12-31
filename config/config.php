@@ -1,15 +1,14 @@
 <?php
-// Copy file này thành config.php rồi sửa cho đúng máy của bạn.
-// config.php chứa mật khẩu: đã có trong .gitignore, đừng đẩy lên GitHub.
+// Thông số của ứng dụng. Sửa phần "db" cho đúng máy của bạn.
 return [
     'db' => [
         'host' => '127.0.0.1',
         'port' => 3306,
-        'name' => 'minishop_mvc',
+        'name' => 'clubhub',
         'user' => 'root',
-        'pass' => '',          // XAMPP mặc định: root, mật khẩu rỗng
+        'pass' => '',
     ],
-    'app_name'         => 'MiniShop',
-    'per_page'         => 6,                 // số sản phẩm mỗi trang
-    'upload_max_bytes' => 2 * 1024 * 1024,   // 2 MB
+    'app_name'         => 'ClubHub',
+    'per_page'         => 6,
+    'upload_max_bytes' => 2 * 1024 * 1024,
 ];

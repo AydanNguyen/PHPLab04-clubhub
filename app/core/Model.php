@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Lớp cha của mọi Model: có sẵn kết nối PDO và vài thao tác chung theo id.
- * Lớp con chỉ cần khai báo tên bảng: protected static string $table = 'products';
+ * Lớp con chỉ cần khai báo tên bảng: protected static string $table = 'events';
  */
 abstract class Model
 {

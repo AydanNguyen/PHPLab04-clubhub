@@ -7,7 +7,7 @@ final class ImageUploader
     private const TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 
     public function __construct(
-        private string $dir,            // thư mục lưu, ví dụ public/uploads/products
+        private string $dir,            // thư mục lưu, ví dụ public/uploads/events
         private int $maxBytes,
     ) {
     }

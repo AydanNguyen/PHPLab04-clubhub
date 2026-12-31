@@ -5,9 +5,6 @@ final class HomeController extends Controller
 {
     public function index(): void
     {
-        $this->view('home/index', [
-            'title'  => 'Trang chủ',
-            'latest' => (new ProductModel())->latest(4),
-        ]);
+        $this->view('home/index', ['title' => 'Trang chủ', 'upcoming' => (new EventModel())->upcoming(3)]);
     }
 }

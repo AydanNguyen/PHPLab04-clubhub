@@ -74,7 +74,7 @@ final class AuthController extends Controller
         }
         Auth::login($user);
         Flash::set('success', 'Xin chào ' . $user->fullName . '!');
-        $this->redirect('/products');
+        $this->redirect('/events');
     }
 
     // POST /logout

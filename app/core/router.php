@@ -1,30 +1,30 @@
 <?php
 declare(strict_types=1);
- 
+
 /**
  * Router: tra bảng route, tách tham số từ URL và gọi đúng action của controller.
- *   '/products/{id}/edit'  →  regex  '#^/products/([^/]+)/edit$#'
+ *   '/events/{id}/edit'  →  regex  '#^/events/([^/]+)/edit$#'
  */
 final class Router
 {
     /** @var array<string, array<string, array{0: class-string, 1: string}>> */
     private array $routes = [];
- 
+
     public function get(string $pattern, array $action): void
     {
         $this->routes['GET'][$pattern] = $action;
     }
- 
+
     public function post(string $pattern, array $action): void
     {
         $this->routes['POST'][$pattern] = $action;
     }
- 
+
     public function dispatch(string $method, string $uri): void
     {
         $path    = $this->path($uri);
         $allowed = [];                                    // method khác nhưng cùng URL → 405
- 
+
         foreach ($this->routes as $routeMethod => $routes) {
             foreach ($routes as $pattern => [$class, $action]) {
                 $regex = '#^' . preg_replace('#\{\w+\}#', '([^/]+)', $pattern) . '$#';
@@ -36,19 +36,19 @@ final class Router
                     continue;
                 }
                 array_shift($params);                     // bỏ phần khớp toàn bộ, giữ các nhóm {..}
-                (new $class())->$action(...$params);      // ví dụ: (new ProductController())->show('7')
+                (new $class())->$action(...$params);      // ví dụ: (new EventController())->show('7')
                 return;
             }
         }
- 
+
         if ($allowed) {
             header('Allow: ' . implode(', ', array_unique($allowed)));
             abort(405, "URL này không nhận phương thức $method.");
         }
         abort(404, 'Không có route nào khớp với ' . $path);
     }
- 
-    /** '/minishop-mvc/products/7/?x=1' → '/products/7' */
+
+    /** '/clubhub/events/7/?x=1' → '/events/7' */
     private function path(string $uri): string
     {
         $path = rawurldecode(parse_url($uri, PHP_URL_PATH) ?: '/');
